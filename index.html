@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>ヤシマウマ AI | 研究サポートアシスタント</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="knowledge/mock-responses.js"></script>
+  <script defer src="providers/mock-provider.js"></script>
+  <script defer src="chat.js"></script>
+</head>
+<body class="demo-page">
+
+<header class="site-head">
+  <div class="brand"><span class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M8 15h8"/></svg></span><span>八洲薬品株式会社<small>YASHIMAUMA AI</small></span></div>
+  <span class="site-tag">RESEARCH SUPPORT</span>
+</header>
+<main class="demo">
+  <div class="hero">
+    <p class="eyebrow"><span></span> YASHIMAUMA AI</p>
+    <h1>挑戦のそばに、<br>いつも。</h1>
+    <p class="intro">実験方法から試薬・理化学機器、受託サービスまで。研究のご相談を、ヤシマウマと。</p>
+    <button type="button" id="hero-open">チャットを開く <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    <div class="art"><img src="assets/yashimauma_2.svg" alt="八洲薬品の公式キャラクター ヤシマウマ"></div>
+  </div>
+</main>
+<footer class="site-foot"><span>ヤシマウマ AI</span><span>Phase 1 · 研究支援チャット試作版</span></footer>
+
+<div id="chat-shell">
+  <button type="button" id="launcher" class="launcher" aria-controls="chat" aria-expanded="false">
+    <span class="avatar"><img src="assets/yashimauma_2.svg" alt=""></span><span><small>ヤシマウマ AI</small>研究・実験のご相談</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.5-3A7.5 7.5 0 1 1 20 11.5Z"/></svg>
+  </button>
+  <section id="chat" aria-labelledby="chat-title" hidden>
+    <header class="chat-head">
+      <span class="avatar"><img src="assets/yashimauma_2.svg" alt=""></span>
+      <div class="chat-identity"><h2 id="chat-title" tabindex="-1">ヤシマウマ AI</h2><p>研究サポートアシスタント</p></div>
+      <div class="actions"><button type="button" id="reset" class="icon" aria-label="履歴をリセット" title="履歴をリセット"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 1 6M4 5v6h6"/></svg></button><button type="button" id="minimize" class="icon" aria-label="最小化" title="最小化"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" id="close" class="icon" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    </header>
+    <div class="mode"><span></span>試作版 <b aria-hidden="true">/</b> 模擬回答モード</div>
+    <div class="transcript" tabindex="0" aria-label="チャットの履歴">
+      <div id="messages" role="log" aria-label="やりとり" aria-live="polite"></div>
+      <div id="categories" class="categories"><h3>相談カテゴリー</h3><div id="choices" class="choices"></div></div>
+      <div id="typing" class="typing" hidden aria-hidden="true"><i></i><i></i><i></i><span>模擬回答を準備しています</span></div>
+    </div>
+    <p id="status" class="sr" role="status"></p>
+    <footer class="chat-foot">
+      <form id="composer" novalidate>
+        <label class="sr" for="question">研究・実験についての質問</label>
+        <textarea id="question" maxlength="1000" rows="1" placeholder="ご相談内容を入力…" aria-describedby="notice counter" autocomplete="off" spellcheck="false"></textarea>
+        <button type="button" id="send" aria-label="送信" title="送信" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 16-7-6.8 16-2.4-6.8L4 11Zm6.8 2.2L20 4"/></svg></button>
+      </form>
+      <div class="form-meta"><span>Enterで送信・Shift + Enterで改行</span><span id="counter">0 / 1000</span></div>
+      <p id="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>本サービスは試作版です。実験条件や製品情報については、必ずメーカー公式資料をご確認ください。個人情報、未発表の研究データ、機密情報の入力はお控えください。</span></p>
+    </footer>
+  </section>
+</div>
+</body>
+</html>
